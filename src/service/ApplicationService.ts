@@ -13,6 +13,7 @@ import TrayService from '@/service/TrayService';
 import ViewService from '@/service/ViewService';
 import { parseToAccelerator } from '@/util/EventKeyCapture';
 import Dialog, { DialogOptions } from '@/util/modal/Dialog';
+import WindowUtil from '@/util/WindowUtil';
 import { app, BrowserWindow, globalShortcut, Menu, MenuItemConstructorOptions, Rectangle, Session, session, WebContentsView } from 'electron';
 import Findbar from 'electron-findbar';
 
@@ -44,9 +45,18 @@ class ApplicationService {
     });
     AppState.themeSource = Storage.getSettings(Settings.APP_THEME);
     AppState.googleApiKey = Storage.getSettings(Settings.GOOGLE_API_KEY);
+    this.setupDock();
     AutoUpdaterService.initialize();
     SyncService.initialize();
     TrayService.initialize();
+  }
+
+  private setupDock() {
+    if (!OS.IS_DARWIN) { return; }
+    WindowUtil.updateTaskbarVisibility();
+    app.on('activate', () => {
+      AppState.showInTaskbar && !FrameService.isVisible(true) && PageService.setupOrTogglePage();
+    });
   }
 
   private defineFindbarDefaultPosition() {
