@@ -22,7 +22,6 @@ class FrameService {
     minimizable: false,
     enableLargerThanScreen: true,
     acceptFirstMouse: true,
-    skipTaskbar: true,
     roundedCorners: true,
     autoHideMenuBar: true,
   };
@@ -44,6 +43,7 @@ class FrameService {
       backgroundColor: Storage.getSettings(Settings.BACKGROUND_COLOR),
       fullscreenable: Storage.getSettings(Settings.ALLOW_FULLSCREEN),
       alwaysOnTop: AppState.alwaysOnTop,
+      skipTaskbar: !AppState.showInTaskbar,
     };
   }
 
@@ -84,8 +84,9 @@ class FrameService {
   private createFrame(): BaseWindow {
     const frame = new BaseWindow(this.getFrameOptions());
     frame.setContentProtection(AppState.contentProtection);
-    frame.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    WindowUtil.setVisibleOnAllWorkspaces(frame);
     WindowUtil.setDefaultAlwaysOnTopSettings(frame);
+    WindowUtil.setDefaultTaskbarSettings(frame);
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(frame, { maximize: true, fps });
     AppState.frame = frame;
@@ -326,7 +327,7 @@ class FrameService {
     findbar.setWindowHandler((bar) => {
       const showCascade = () => bar.isVisible() || bar.show();
       const hideCascade = () => bar.isVisible() && bar.hide();
-      bar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+      WindowUtil.setVisibleOnAllWorkspaces(bar);
       bar.prependListener('focus', () => this.getFrame()!.emit('modal-focus'));
       bar.prependListener('blur', () => this.getFrame()!.emit('modal-blur'));
       bar.once('closed', () => {

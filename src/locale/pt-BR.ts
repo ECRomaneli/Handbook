@@ -266,6 +266,10 @@ export const ptBR: Strings = {
       contentProtectionDesc: 'Impede que o conteúdo das janelas do aplicativo seja capturado por ferramentas de compartilhamento de tela ou captura de tela.',
       alwaysOnTop: 'Sempre visível',
       alwaysOnTopDesc: 'Mantém as janelas do aplicativo acima de outros aplicativos.',
+      showInTaskbar: 'Mostrar na barra de tarefas',
+      showInTaskbarDesc: 'Mostra as janelas do aplicativo na barra de tarefas.',
+      showInDock: 'Mostrar no Dock',
+      showInDockDesc: 'Mostra o ícone do aplicativo no Dock. Enquanto visível, as janelas não podem flutuar sobre aplicativos em tela cheia.',
 
       resetBounds: 'Redefinir padrões na reinicialização',
       resetBoundsDesc: 'Na reinicialização do aplicativo, redefina as janelas para o estado padrão. Escolha "Nenhum" para desabilitá-lo.',

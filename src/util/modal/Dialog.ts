@@ -88,7 +88,7 @@ class Dialog {
       .setWindowHandler((window: BrowserWindow) => {
         // window.webContents.openDevTools()
         window.setContentProtection(AppState.contentProtection);
-        window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+        WindowUtil.setVisibleOnAllWorkspaces(window);
         WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
         if (this.options?.textWidth) {
           Dialog.setWidth(window, this.options.textWidth);

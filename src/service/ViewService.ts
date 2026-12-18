@@ -152,7 +152,7 @@ class ViewService {
       findbar.setWindowOptions({ alwaysOnTop: AppState.alwaysOnTop });
       findbar.setWindowHandler((findbar: BrowserWindow) => {
         findbar.setContentProtection(AppState.contentProtection);
-        findbar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+        WindowUtil.setVisibleOnAllWorkspaces(findbar);
         WindowUtil.setDefaultAlwaysOnTopSettings(findbar);
       });
 
@@ -188,7 +188,8 @@ class ViewService {
       childWindow.setContentProtection(AppState.contentProtection);
       WindowUtil.fixUserAgent(childWindow.webContents);
       WindowUtil.setDefaultAlwaysOnTopSettings(childWindow);
-      childWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+      WindowUtil.setDefaultTaskbarSettings(childWindow);
+      WindowUtil.setVisibleOnAllWorkspaces(childWindow);
       (childWindow.webContents as ChildWebContents).__parent__ = parent.webContents;
       this.handleChildWindows(parent, childWindow);
     })
@@ -207,7 +208,7 @@ class ViewService {
             minimizable: false,
             fullscreenable: false,
             enableLargerThanScreen: true,
-            skipTaskbar: true,
+            skipTaskbar: !AppState.showInTaskbar,
             autoHideMenuBar: true,
             acceptFirstMouse: true,
             backgroundColor: DefaultBackgroundColor,
@@ -254,7 +255,7 @@ class ViewService {
       alwaysOnTop: AppState.alwaysOnTop,
       minimizable: false,
       enableLargerThanScreen: true,
-      skipTaskbar: true,
+      skipTaskbar: !AppState.showInTaskbar,
       autoHideMenuBar: true,
       acceptFirstMouse: true,
       backgroundColor: DefaultBackgroundColor,

@@ -265,6 +265,10 @@ export const en = {
       contentProtectionDesc: 'Prevent the app window content from being captured by screen sharing or screenshot tools.',
       alwaysOnTop: 'Always on top',
       alwaysOnTopDesc: 'Keep the app windows above other applications.',
+      showInTaskbar: 'Show in taskbar',
+      showInTaskbarDesc: 'Show the app windows in the taskbar.',
+      showInDock: 'Show in Dock',
+      showInDockDesc: 'Show the app icon in the Dock. While visible, windows cannot float over other apps in fullscreen.',
 
       resetBounds: 'Reset bounds to defaults on restart',
       resetBoundsDesc: 'On restart the app, reset windows to default state. Choose "None" to disable it.',

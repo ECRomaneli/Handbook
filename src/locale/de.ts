@@ -266,6 +266,10 @@ export const de: Strings = {
       contentProtectionDesc: 'Verhindert, dass Fensterinhalte der App durch Bildschirmfreigabe- oder Screenshot-Tools erfasst werden.',
       alwaysOnTop: 'Immer im Vordergrund',
       alwaysOnTopDesc: 'Hält die Fenster der App über anderen Anwendungen.',
+      showInTaskbar: 'In der Taskleiste anzeigen',
+      showInTaskbarDesc: 'Zeigt die Fenster der App in der Taskleiste an.',
+      showInDock: 'Im Dock anzeigen',
+      showInDockDesc: 'Zeigt das App-Symbol im Dock an. Solange es sichtbar ist, können Fenster nicht über Apps im Vollbildmodus schweben.',
 
       resetBounds: 'Standardwerte beim Neustart wiederherstellen',
       resetBoundsDesc: 'Beim Neustart der App die Fenster auf den Standardzustand zurücksetzen. Wählen Sie "Keine", um dies zu deaktivieren.',

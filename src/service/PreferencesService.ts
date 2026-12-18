@@ -55,7 +55,7 @@ class PreferencesService {
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(win, { fps, selector: '.sidebar-header, .main-header', exclude: '.exit-btn' });
     win.setContentProtection(AppState.contentProtection);
-    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    WindowUtil.setVisibleOnAllWorkspaces(win);
     WindowUtil.setDefaultAlwaysOnTopSettings(win);
     this.buildContextMenu();
     win.webContents.setWindowOpenHandler(PreferencesService.openExternal);
@@ -306,6 +306,10 @@ class PreferencesService {
       case Settings.ALWAYS_ON_TOP:
         AppState.alwaysOnTop = value as boolean;
         WindowUtil.updateAlwaysOnTopForAllWindows();
+        break;
+      case Settings.SHOW_IN_TASKBAR:
+        AppState.showInTaskbar = value as boolean;
+        WindowUtil.updateTaskbarVisibility();
         break;
       case Settings.QUICK_MENU_SHORTCUT:
         ApplicationService.updateQuickMenuAccelerator();

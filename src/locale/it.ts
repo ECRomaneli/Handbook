@@ -266,6 +266,10 @@ export const it: Strings = {
       contentProtectionDesc: 'Impedisce che il contenuto delle finestre dell\'app venga acquisito tramite condivisione schermo o strumenti di screenshot.',
       alwaysOnTop: 'Sempre in primo piano',
       alwaysOnTopDesc: 'Mantiene le finestre dell\'app sopra le altre applicazioni.',
+      showInTaskbar: 'Mostra nella barra delle applicazioni',
+      showInTaskbarDesc: 'Mostra le finestre dell’app nella barra delle applicazioni.',
+      showInDock: 'Mostra nel Dock',
+      showInDockDesc: 'Mostra l’icona dell’app nel Dock. Quando è visibile, le finestre non possono restare sopra le app a schermo intero.',
 
       resetBounds: 'Ripristina valori predefiniti al riavvio',
       resetBoundsDesc: 'Al riavvio dell\'app, ripristina le finestre allo stato predefinito. Scegli "Nessuno" per disabilitarlo.',
