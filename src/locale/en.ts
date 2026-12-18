@@ -263,6 +263,8 @@ export const en = {
       allowFullscreenDesc: 'Allow the window to enter fullscreen mode. If disabled, the media, when in fullscreen, will fit the window.',
       contentProtection: 'Content protection',
       contentProtectionDesc: 'Prevent the app window content from being captured by screen sharing or screenshot tools.',
+      alwaysOnTop: 'Always on top',
+      alwaysOnTopDesc: 'Keep the app windows above other applications.',
 
       resetBounds: 'Reset bounds to defaults on restart',
       resetBoundsDesc: 'On restart the app, reset windows to default state. Choose "None" to disable it.',

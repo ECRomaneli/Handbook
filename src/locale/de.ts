@@ -264,6 +264,8 @@ export const de: Strings = {
       allowFullscreenDesc: 'Erlaubt dem Fenster den Vollbildmodus. Wenn deaktiviert, wird der Inhalt im Vollbild an das Fenster angepasst.',
       contentProtection: 'Inhaltsschutz',
       contentProtectionDesc: 'Verhindert, dass Fensterinhalte der App durch Bildschirmfreigabe- oder Screenshot-Tools erfasst werden.',
+      alwaysOnTop: 'Immer im Vordergrund',
+      alwaysOnTopDesc: 'Hält die Fenster der App über anderen Anwendungen.',
 
       resetBounds: 'Standardwerte beim Neustart wiederherstellen',
       resetBoundsDesc: 'Beim Neustart der App die Fenster auf den Standardzustand zurücksetzen. Wählen Sie "Keine", um dies zu deaktivieren.',

@@ -264,6 +264,8 @@ export const es: Strings = {
       allowFullscreenDesc: 'Permite que la ventana entre en modo pantalla completa. Si está deshabilitado, el contenido en pantalla completa se ajustará a la ventana.',
       contentProtection: 'Protección de contenido',
       contentProtectionDesc: 'Evita que el contenido de las ventanas de la aplicación sea capturado por herramientas de pantalla compartida o capturas de pantalla.',
+      alwaysOnTop: 'Siempre visible',
+      alwaysOnTopDesc: 'Mantiene las ventanas de la aplicación por encima de otras aplicaciones.',
 
       resetBounds: 'Restablecer valores estándar al reiniciar',
       resetBoundsDesc: 'Al reiniciar la aplicación, restablece las ventanas al estado estándar. Elige "Ninguno" para deshabilitarlo.',

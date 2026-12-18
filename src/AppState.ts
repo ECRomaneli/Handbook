@@ -21,6 +21,7 @@ class AppState {
   private _globalShortcut = '';
   private _resetBoundsType: ResetBoundType = Storage.getSettings(Settings.RESET_BOUNDS);
   private _contentProtection = Storage.getSettings<boolean>(Settings.CONTENT_PROTECTION);
+  private _alwaysOnTop = Storage.getSettings<boolean>(Settings.ALWAYS_ON_TOP);
   private _systemTheme = this.getSystemTheme();
   private _tray?: Tray;
   private _preferences?: BrowserWindow;
@@ -50,6 +51,8 @@ class AppState {
   get resetBoundsType(): ResetBoundType { return this._resetBoundsType; }
   set contentProtection(enabled: boolean) { this._contentProtection = enabled; }
   get contentProtection(): boolean { return this._contentProtection; }
+  set alwaysOnTop(enabled: boolean) { this._alwaysOnTop = enabled; }
+  get alwaysOnTop(): boolean { return this._alwaysOnTop; }
   set systemTheme(theme: SystemTheme) { this._systemTheme = theme; }
   get systemTheme(): SystemTheme { return this._systemTheme; }
   set trayContextMenu(menu: MenuItemConstructorOptions[] | undefined) { this.contextMenu.tray = menu; }

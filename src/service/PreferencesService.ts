@@ -41,7 +41,7 @@ class PreferencesService {
       height: 530,
       show: false,
       frame: false,
-      alwaysOnTop: true,
+      alwaysOnTop: AppState.alwaysOnTop,
       backgroundColor: DefaultBackgroundColor,
       transparent: OS.IS_LINUX,
       webPreferences: {
@@ -302,6 +302,10 @@ class PreferencesService {
       case Settings.CONTENT_PROTECTION:
         AppState.contentProtection = value as boolean;
         BaseWindow.getAllWindows().forEach((window) => window.setContentProtection(value as boolean));
+        break;
+      case Settings.ALWAYS_ON_TOP:
+        AppState.alwaysOnTop = value as boolean;
+        WindowUtil.updateAlwaysOnTopForAllWindows();
         break;
       case Settings.QUICK_MENU_SHORTCUT:
         ApplicationService.updateQuickMenuAccelerator();

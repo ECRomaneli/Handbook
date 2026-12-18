@@ -116,6 +116,12 @@ app.component('Settings', {
             data: { type: 'bool', value: await storage.getSettings(this.$const.Settings.ALLOW_FULLSCREEN) }
           },
           {
+            id: this.$const.Settings.ALWAYS_ON_TOP,
+            label: s.alwaysOnTop,
+            description: s.alwaysOnTopDesc,
+            data: { type: 'bool', value: await storage.getSettings(this.$const.Settings.ALWAYS_ON_TOP) }
+          },
+          {
             id: this.$const.Settings.CONTENT_PROTECTION,
             label: s.contentProtection,
             description: s.contentProtectionDesc,

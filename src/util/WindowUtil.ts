@@ -1,6 +1,9 @@
+import AppState from '@/AppState';
 import { BaseWindow, BrowserWindow, WebContents, WebContentsView } from 'electron';
 
 class WindowUtil {
+  private static readonly alwaysOnTopLevels = new WeakMap<BaseWindow, number>();
+
   public static getWindowFromWebContents(w: WebContents): BaseWindow | undefined {
     const allWindows = BaseWindow.getAllWindows();
     for (const win of allWindows) {
@@ -21,8 +24,18 @@ class WindowUtil {
     webContents.setUserAgent(webContents.getUserAgent().replace(/ handbook[^ ]+/i, ''));
   }
 
-  public static setDefaultAlwaysOnTopSettings(window: BaseWindow): void {
-    window.setAlwaysOnTop(true, 'modal-panel', 1);
+  public static setDefaultAlwaysOnTopSettings(window: BaseWindow, relativeLevel = 1): void {
+    WindowUtil.alwaysOnTopLevels.set(window, relativeLevel);
+    window.setAlwaysOnTop(AppState.alwaysOnTop, 'modal-panel', relativeLevel);
+  }
+
+  public static updateAlwaysOnTopForAllWindows(): void {
+    BaseWindow.getAllWindows().forEach((window) => {
+      const relativeLevel = WindowUtil.alwaysOnTopLevels.get(window);
+      relativeLevel === undefined
+        ? window.setAlwaysOnTop(AppState.alwaysOnTop)
+        : window.setAlwaysOnTop(AppState.alwaysOnTop, 'modal-panel', relativeLevel);
+    });
   }
 }
 

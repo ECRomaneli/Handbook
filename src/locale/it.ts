@@ -264,6 +264,8 @@ export const it: Strings = {
       allowFullscreenDesc: 'Consente alla finestra di entrare in modalità schermo intero. Se disabilitato, il contenuto a schermo intero si adatterà alla finestra.',
       contentProtection: 'Protezione dei contenuti',
       contentProtectionDesc: 'Impedisce che il contenuto delle finestre dell\'app venga acquisito tramite condivisione schermo o strumenti di screenshot.',
+      alwaysOnTop: 'Sempre in primo piano',
+      alwaysOnTopDesc: 'Mantiene le finestre dell\'app sopra le altre applicazioni.',
 
       resetBounds: 'Ripristina valori predefiniti al riavvio',
       resetBoundsDesc: 'Al riavvio dell\'app, ripristina le finestre allo stato predefinito. Scegli "Nessuno" per disabilitarlo.',
