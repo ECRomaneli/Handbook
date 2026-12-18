@@ -3,14 +3,12 @@
    * Bridge to communicate with main process
    * Encapsulates IPC communication in a clean API
    */
-  const $bridge = ((ipc, EventEmitter) => {
-    const $bus = new EventEmitter()
-    ipc.on('screenShare.open', (_e, data) => { $bus.emit('screenShare.open', data) })
+  const $bridge = ((ipc) => {
     return {
-      onOpen: (fn) => $bus.on('screenShare.open', fn),
+      onOpen: (fn) => ipc.on('screenShare.open', (_e, data) => fn(data)),
       close: (...args) => ipc.send('screenShare.close', ...args)
     }
-  })(require('electron').ipcRenderer, require('node:events'))
+  })(require('electron').ipcRenderer)
 
   const INVALID_BASE64 = 'data:image/png;base64,'
   let selectedSource = null
