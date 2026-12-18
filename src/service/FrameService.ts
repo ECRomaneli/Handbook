@@ -19,7 +19,6 @@ class FrameService {
   private readonly WINDOW_OPTIONS: BaseWindowConstructorOptions = {
     frame: false,
     show: false,
-    alwaysOnTop: true,
     minimizable: false,
     enableLargerThanScreen: true,
     acceptFirstMouse: true,
@@ -44,6 +43,7 @@ class FrameService {
       ...this.WINDOW_OPTIONS,
       backgroundColor: Storage.getSettings(Settings.BACKGROUND_COLOR),
       fullscreenable: Storage.getSettings(Settings.ALLOW_FULLSCREEN),
+      alwaysOnTop: AppState.alwaysOnTop,
     };
   }
 
@@ -321,7 +321,7 @@ class FrameService {
     const findbar = Findbar.from(this.getFrame()!, view.webContents);
     findbar.followVisibilityEvents(false);
 
-    findbar.setWindowOptions({ alwaysOnTop: true });
+    findbar.setWindowOptions({ alwaysOnTop: AppState.alwaysOnTop });
 
     findbar.setWindowHandler((bar) => {
       const showCascade = () => bar.isVisible() || bar.show();

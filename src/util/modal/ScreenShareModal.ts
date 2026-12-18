@@ -1,6 +1,7 @@
 import AppState from '@/AppState';
 import { Path } from '@/data/Constants';
 import Modal from '@/util/modal/Modal';
+import WindowUtil from '@/util/WindowUtil';
 import { BaseWindow, BrowserWindow, desktopCapturer, DesktopCapturerSource, SourcesOptions } from 'electron';
 import path from 'node:path';
 
@@ -46,7 +47,6 @@ class ScreenShareModal {
       .setWindowOptions({
         width: 600,
         height: 380,
-        alwaysOnTop: true,
         movable: true,
         resizable: false,
         show: false,
@@ -60,7 +60,7 @@ class ScreenShareModal {
         // window.webContents.openDevTools()
         window.setContentProtection(AppState.contentProtection);
         window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-        window.setAlwaysOnTop(true, 'modal-panel', 2);
+        WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
         this.onceClose(() => { this.modal.close(); });
         this.sendData(this.options!);
         window.show();

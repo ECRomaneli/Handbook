@@ -1,6 +1,7 @@
 import AppState from '@/AppState';
 import { Path } from '@/data/Constants';
 import Modal from '@/util/modal/Modal';
+import WindowUtil from '@/util/WindowUtil';
 import { BaseWindow, BrowserWindow } from 'electron';
 import { EventEmitter } from 'events';
 import path from 'node:path';
@@ -31,7 +32,6 @@ class QuickMenuModal extends EventEmitter {
       .setWindowOptions({
         width: QuickMenuModal.WIDTH,
         height: QuickMenuModal.HEIGHT,
-        alwaysOnTop: true,
         movable: false,
         resizable: false,
         show: false,
@@ -57,7 +57,7 @@ class QuickMenuModal extends EventEmitter {
       .setWindowHandler((window: BrowserWindow) => {
         window.setContentProtection(AppState.contentProtection);
         window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-        window.setAlwaysOnTop(true, 'modal-panel', 2);
+        WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
         window.on('blur', () => this.close());
         process.platform !== 'linux' && window.setOpacity(0.98);
         this.modal

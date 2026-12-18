@@ -264,6 +264,8 @@ export const ptBR: Strings = {
       allowFullscreenDesc: 'Permite que a janela entre em modo tela cheia. Se desabilitado, a mídia em tela cheia se ajustará à janela.',
       contentProtection: 'Proteção de conteúdo',
       contentProtectionDesc: 'Impede que o conteúdo das janelas do aplicativo seja capturado por ferramentas de compartilhamento de tela ou captura de tela.',
+      alwaysOnTop: 'Sempre visível',
+      alwaysOnTopDesc: 'Mantém as janelas do aplicativo acima de outros aplicativos.',
 
       resetBounds: 'Redefinir padrões na reinicialização',
       resetBoundsDesc: 'Na reinicialização do aplicativo, redefina as janelas para o estado padrão. Escolha "Nenhum" para desabilitá-lo.',

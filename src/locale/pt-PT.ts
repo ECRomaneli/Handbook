@@ -264,6 +264,8 @@ export const ptPT: Strings = {
       allowFullscreenDesc: 'Permite que a janela entre em modo de ecrã inteiro. Se desativado, o conteúdo em ecrã inteiro ajustar-se-á à janela.',
       contentProtection: 'Proteção de conteúdo',
       contentProtectionDesc: 'Impede que o conteúdo das janelas da aplicação seja capturado por ferramentas de partilha de ecrã ou de captura de ecrã.',
+      alwaysOnTop: 'Sempre visível',
+      alwaysOnTopDesc: 'Mantém as janelas da aplicação acima de outras aplicações.',
 
       resetBounds: 'Repor predefinições ao reiniciar',
       resetBoundsDesc: 'Ao reiniciar a aplicação, repõe as janelas no estado predefinido. Escolha "Nenhum" para desativar.',

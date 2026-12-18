@@ -149,7 +149,7 @@ class ViewService {
       parent.on('detached', hideCascade);
 
       const findbar = Findbar.from(childWindow);
-      findbar.setWindowOptions({ alwaysOnTop: true });
+      findbar.setWindowOptions({ alwaysOnTop: AppState.alwaysOnTop });
       findbar.setWindowHandler((findbar: BrowserWindow) => {
         findbar.setContentProtection(AppState.contentProtection);
         findbar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
@@ -203,7 +203,7 @@ class ViewService {
           overrideBrowserWindowOptions: {
             width: Storage.getSettings(Settings.DEFAULT_WIDTH),
             height: Storage.getSettings(Settings.DEFAULT_HEIGHT),
-            alwaysOnTop: true,
+            alwaysOnTop: AppState.alwaysOnTop,
             minimizable: false,
             fullscreenable: false,
             enableLargerThanScreen: true,
@@ -251,7 +251,7 @@ class ViewService {
     const childWindow = new BrowserWindow({
       width: Storage.getSettings(Settings.DEFAULT_WIDTH),
       height: Storage.getSettings(Settings.DEFAULT_HEIGHT),
-      alwaysOnTop: true,
+      alwaysOnTop: AppState.alwaysOnTop,
       minimizable: false,
       enableLargerThanScreen: true,
       skipTaskbar: true,
