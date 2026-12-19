@@ -8,6 +8,7 @@ import FramePropagator from '@/propagator/FramePropagator';
 import NavbarService from '@/service/NavbarService';
 import PageService from '@/service/PageService';
 import ViewService from '@/service/ViewService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import { getAcceleratorByEvent } from '@/util/EventKeyCapture';
 import WindowUtil from '@/util/WindowUtil';
 import { BaseWindow, BaseWindowConstructorOptions, Event, Input, WebContents, WebContentsView, screen } from 'electron';
@@ -86,6 +87,7 @@ class FrameService {
     frame.setContentProtection(AppState.contentProtection);
     WindowUtil.setVisibleOnAllWorkspaces(frame);
     WindowUtil.setDefaultAlwaysOnTopSettings(frame);
+    AspectRatioResize.enable(frame);
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(frame, { maximize: true, fps });
     AppState.frame = frame;

@@ -126,6 +126,8 @@ Choose from 9 preset starting positions:
 
 Configure the default **width** and **height** for new windows.
 
+Hold **Shift** when you start resizing a window to keep its aspect ratio (macOS and Windows).
+
 ### Shared Bounds
 
 When enabled, all pages share the same window position and size. Moving or resizing one page affects all others.

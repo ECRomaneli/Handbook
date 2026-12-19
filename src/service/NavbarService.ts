@@ -7,6 +7,7 @@ import MenuService, { ContextMenuType } from '@/service/MenuService';
 import PageService from '@/service/PageService';
 import PreferencesService from '@/service/PreferencesService';
 import ViewService from '@/service/ViewService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import { clipboard, WebContentsView } from 'electron';
 import path from 'node:path';
 
@@ -32,6 +33,7 @@ class NavbarService {
       },
     });
     AppState.navbar = navbar;
+    AspectRatioResize.watch(navbar.webContents);
     navbar.webContents.loadFile(path.join(this.NAVBAR_WEB_FOLDER, 'index.html'));
     return navbar;
   }
