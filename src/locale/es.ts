@@ -264,6 +264,12 @@ export const es: Strings = {
       allowFullscreenDesc: 'Permite que la ventana entre en modo pantalla completa. Si está deshabilitado, el contenido en pantalla completa se ajustará a la ventana.',
       contentProtection: 'Protección de contenido',
       contentProtectionDesc: 'Evita que el contenido de las ventanas de la aplicación sea capturado por herramientas de pantalla compartida o capturas de pantalla.',
+      alwaysOnTop: 'Siempre visible',
+      alwaysOnTopDesc: 'Mantiene las ventanas de la aplicación por encima de otras aplicaciones.',
+      showInTaskbar: 'Mostrar en la barra de tareas',
+      showInTaskbarDesc: 'Muestra las ventanas de la aplicación en la barra de tareas.',
+      showInDock: 'Mostrar en el Dock',
+      showInDockDesc: 'Muestra el icono de la aplicación en el Dock. Mientras sea visible, las ventanas no pueden flotar sobre aplicaciones en pantalla completa.',
 
       resetBounds: 'Restablecer valores estándar al reiniciar',
       resetBoundsDesc: 'Al reiniciar la aplicación, restablece las ventanas al estado estándar. Elige "Ninguno" para deshabilitarlo.',

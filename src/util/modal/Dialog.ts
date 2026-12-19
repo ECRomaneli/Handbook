@@ -3,6 +3,7 @@ import { Path } from '@/data/Constants';
 import { BaseWindow, BrowserWindow, MessageBoxReturnValue } from 'electron';
 import path from 'node:path';
 import Modal from './Modal';
+import WindowUtil from '@/util/WindowUtil';
 
 /**
  * Dialog options interface
@@ -77,7 +78,6 @@ class Dialog {
       .setWindowOptions({
         width: Dialog.DEFAULT_WIDTH,
         height: 1,
-        alwaysOnTop: true,
         movable: true,
         resizable: false,
         show: false,
@@ -88,8 +88,8 @@ class Dialog {
       .setWindowHandler((window: BrowserWindow) => {
         // window.webContents.openDevTools()
         window.setContentProtection(AppState.contentProtection);
-        window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-        window.setAlwaysOnTop(true, 'modal-panel', 2);
+        WindowUtil.setVisibleOnAllWorkspaces(window);
+        WindowUtil.setModalAlwaysOnTopSettings(window);
         if (this.options?.textWidth) {
           Dialog.setWidth(window, this.options.textWidth);
         }

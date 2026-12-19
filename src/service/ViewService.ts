@@ -6,6 +6,7 @@ import FramePropagator from '@/propagator/FramePropagator';
 import ViewPropagator from '@/propagator/ViewPropagator';
 import MenuService, { ContextMenuType } from '@/service/MenuService';
 import PageService from '@/service/PageService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import { getAcceleratorByEvent } from '@/util/EventKeyCapture';
 import { getExtensionForMime, getFiltersForMime } from '@/util/MimeTypes';
 import WindowUtil from '@/util/WindowUtil';
@@ -41,6 +42,7 @@ class ViewService {
   }
 
   private configureView(view: WebContentsView): void {
+    AspectRatioResize.watch(view.webContents);
     WindowUtil.fixUserAgent(view.webContents);
     this.buildContextMenu(view);
     this.handleChildWindows(view);
@@ -149,10 +151,10 @@ class ViewService {
       parent.on('detached', hideCascade);
 
       const findbar = Findbar.from(childWindow);
-      findbar.setWindowOptions({ alwaysOnTop: true });
+      findbar.setWindowOptions({ alwaysOnTop: AppState.alwaysOnTop });
       findbar.setWindowHandler((findbar: BrowserWindow) => {
         findbar.setContentProtection(AppState.contentProtection);
-        findbar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+        WindowUtil.setVisibleOnAllWorkspaces(findbar);
         WindowUtil.setDefaultAlwaysOnTopSettings(findbar);
       });
 
@@ -188,7 +190,8 @@ class ViewService {
       childWindow.setContentProtection(AppState.contentProtection);
       WindowUtil.fixUserAgent(childWindow.webContents);
       WindowUtil.setDefaultAlwaysOnTopSettings(childWindow);
-      childWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+      AspectRatioResize.enable(childWindow);
+      WindowUtil.setVisibleOnAllWorkspaces(childWindow);
       (childWindow.webContents as ChildWebContents).__parent__ = parent.webContents;
       this.handleChildWindows(parent, childWindow);
     })
@@ -203,11 +206,11 @@ class ViewService {
           overrideBrowserWindowOptions: {
             width: Storage.getSettings(Settings.DEFAULT_WIDTH),
             height: Storage.getSettings(Settings.DEFAULT_HEIGHT),
-            alwaysOnTop: true,
+            alwaysOnTop: AppState.alwaysOnTop,
             minimizable: false,
             fullscreenable: false,
             enableLargerThanScreen: true,
-            skipTaskbar: true,
+            skipTaskbar: !AppState.showInTaskbar,
             autoHideMenuBar: true,
             acceptFirstMouse: true,
             backgroundColor: DefaultBackgroundColor,
@@ -251,10 +254,10 @@ class ViewService {
     const childWindow = new BrowserWindow({
       width: Storage.getSettings(Settings.DEFAULT_WIDTH),
       height: Storage.getSettings(Settings.DEFAULT_HEIGHT),
-      alwaysOnTop: true,
+      alwaysOnTop: AppState.alwaysOnTop,
       minimizable: false,
       enableLargerThanScreen: true,
-      skipTaskbar: true,
+      skipTaskbar: !AppState.showInTaskbar,
       autoHideMenuBar: true,
       acceptFirstMouse: true,
       backgroundColor: DefaultBackgroundColor,

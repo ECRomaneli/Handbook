@@ -8,6 +8,7 @@ import FramePropagator from '@/propagator/FramePropagator';
 import NavbarService from '@/service/NavbarService';
 import PageService from '@/service/PageService';
 import ViewService from '@/service/ViewService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import { getAcceleratorByEvent } from '@/util/EventKeyCapture';
 import WindowUtil from '@/util/WindowUtil';
 import { BaseWindow, BaseWindowConstructorOptions, Event, Input, WebContents, WebContentsView, screen } from 'electron';
@@ -19,11 +20,9 @@ class FrameService {
   private readonly WINDOW_OPTIONS: BaseWindowConstructorOptions = {
     frame: false,
     show: false,
-    alwaysOnTop: true,
     minimizable: false,
     enableLargerThanScreen: true,
     acceptFirstMouse: true,
-    skipTaskbar: true,
     roundedCorners: true,
     autoHideMenuBar: true,
   };
@@ -44,6 +43,8 @@ class FrameService {
       ...this.WINDOW_OPTIONS,
       backgroundColor: Storage.getSettings(Settings.BACKGROUND_COLOR),
       fullscreenable: Storage.getSettings(Settings.ALLOW_FULLSCREEN),
+      alwaysOnTop: AppState.alwaysOnTop,
+      skipTaskbar: !AppState.showInTaskbar,
     };
   }
 
@@ -84,8 +85,9 @@ class FrameService {
   private createFrame(): BaseWindow {
     const frame = new BaseWindow(this.getFrameOptions());
     frame.setContentProtection(AppState.contentProtection);
-    frame.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    WindowUtil.setVisibleOnAllWorkspaces(frame);
     WindowUtil.setDefaultAlwaysOnTopSettings(frame);
+    AspectRatioResize.enable(frame);
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(frame, { maximize: true, fps });
     AppState.frame = frame;
@@ -321,12 +323,12 @@ class FrameService {
     const findbar = Findbar.from(this.getFrame()!, view.webContents);
     findbar.followVisibilityEvents(false);
 
-    findbar.setWindowOptions({ alwaysOnTop: true });
+    findbar.setWindowOptions({ alwaysOnTop: AppState.alwaysOnTop });
 
     findbar.setWindowHandler((bar) => {
       const showCascade = () => bar.isVisible() || bar.show();
       const hideCascade = () => bar.isVisible() && bar.hide();
-      bar.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+      WindowUtil.setVisibleOnAllWorkspaces(bar);
       bar.prependListener('focus', () => this.getFrame()!.emit('modal-focus'));
       bar.prependListener('blur', () => this.getFrame()!.emit('modal-blur'));
       bar.once('closed', () => {

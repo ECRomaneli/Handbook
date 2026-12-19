@@ -8,6 +8,7 @@ import FrameService from '@/service/FrameService';
 import MenuService from '@/service/MenuService';
 import PageService from '@/service/PageService';
 import TrayService from '@/service/TrayService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import DialogUtil from '@/util/DialogUtil';
 import { getOSKeyCombinationByEvent, parseToAccelerator, parseToOSKeyCombination } from '@/util/EventKeyCapture';
 import Dialog from '@/util/modal/Dialog';
@@ -41,7 +42,7 @@ class PreferencesService {
       height: 530,
       show: false,
       frame: false,
-      alwaysOnTop: true,
+      alwaysOnTop: AppState.alwaysOnTop,
       backgroundColor: DefaultBackgroundColor,
       transparent: OS.IS_LINUX,
       webPreferences: {
@@ -55,8 +56,9 @@ class PreferencesService {
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(win, { fps, selector: '.sidebar-header, .main-header', exclude: '.exit-btn' });
     win.setContentProtection(AppState.contentProtection);
-    win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+    WindowUtil.setVisibleOnAllWorkspaces(win);
     WindowUtil.setDefaultAlwaysOnTopSettings(win);
+    AspectRatioResize.enable(win);
     this.buildContextMenu();
     win.webContents.setWindowOpenHandler(PreferencesService.openExternal);
     win.loadFile(path.join(Path.WEB, 'preferences', 'index.html'));
@@ -302,6 +304,14 @@ class PreferencesService {
       case Settings.CONTENT_PROTECTION:
         AppState.contentProtection = value as boolean;
         BaseWindow.getAllWindows().forEach((window) => window.setContentProtection(value as boolean));
+        break;
+      case Settings.ALWAYS_ON_TOP:
+        AppState.alwaysOnTop = value as boolean;
+        WindowUtil.updateAlwaysOnTopForAllWindows();
+        break;
+      case Settings.SHOW_IN_TASKBAR:
+        AppState.showInTaskbar = value as boolean;
+        WindowUtil.updateTaskbarVisibility();
         break;
       case Settings.QUICK_MENU_SHORTCUT:
         ApplicationService.updateQuickMenuAccelerator();

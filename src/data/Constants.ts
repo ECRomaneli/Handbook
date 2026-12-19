@@ -32,6 +32,8 @@ const Settings = {
   QUICK_MENU_SHORTCUT: 'quick_menu_shortcut',
   RIGHT_MARGIN_WHEN_MAXIMIZED: 'right_margin_when_maximized',
   CONTENT_PROTECTION: 'content_protection',
+  ALWAYS_ON_TOP: 'always_on_top',
+  SHOW_IN_TASKBAR: 'show_in_taskbar',
 };
 
 const SyncSettings = {
@@ -83,6 +85,8 @@ DefaultSettings[Settings.DRAG_REFRESH_RATE] = '';
 DefaultSettings[Settings.QUICK_MENU_SHORTCUT] = 'CmdOrCtrl+P';
 DefaultSettings[Settings.RIGHT_MARGIN_WHEN_MAXIMIZED] = 16;
 DefaultSettings[Settings.CONTENT_PROTECTION] = false;
+DefaultSettings[Settings.ALWAYS_ON_TOP] = true;
+DefaultSettings[Settings.SHOW_IN_TASKBAR] = false;
 DefaultSettings[SyncSettings.GIST_ID] = undefined;
 DefaultSettings[SyncSettings.GIST_TOKEN] = undefined;
 

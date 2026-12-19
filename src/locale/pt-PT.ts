@@ -264,6 +264,12 @@ export const ptPT: Strings = {
       allowFullscreenDesc: 'Permite que a janela entre em modo de ecrã inteiro. Se desativado, o conteúdo em ecrã inteiro ajustar-se-á à janela.',
       contentProtection: 'Proteção de conteúdo',
       contentProtectionDesc: 'Impede que o conteúdo das janelas da aplicação seja capturado por ferramentas de partilha de ecrã ou de captura de ecrã.',
+      alwaysOnTop: 'Sempre visível',
+      alwaysOnTopDesc: 'Mantém as janelas da aplicação acima de outras aplicações.',
+      showInTaskbar: 'Mostrar na barra de tarefas',
+      showInTaskbarDesc: 'Mostra as janelas da aplicação na barra de tarefas.',
+      showInDock: 'Mostrar na Dock',
+      showInDockDesc: 'Mostra o ícone da aplicação na Dock. Enquanto visível, as janelas não podem flutuar sobre aplicações em ecrã inteiro.',
 
       resetBounds: 'Repor predefinições ao reiniciar',
       resetBoundsDesc: 'Ao reiniciar a aplicação, repõe as janelas no estado predefinido. Escolha "Nenhum" para desativar.',

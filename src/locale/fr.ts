@@ -264,6 +264,12 @@ export const fr: Strings = {
       allowFullscreenDesc: 'Permet à la fenêtre de passer en mode plein écran. Si désactivé, le contenu en plein écran s\'ajustera à la fenêtre.',
       contentProtection: 'Protection du contenu',
       contentProtectionDesc: 'Empêche la capture du contenu des fenêtres de l\'application par des outils de partage d\'écran ou de capture d\'écran.',
+      alwaysOnTop: 'Toujours au premier plan',
+      alwaysOnTopDesc: 'Garde les fenêtres de l\'application au-dessus des autres applications.',
+      showInTaskbar: 'Afficher dans la barre des tâches',
+      showInTaskbarDesc: 'Affiche les fenêtres de l’application dans la barre des tâches.',
+      showInDock: 'Afficher dans le Dock',
+      showInDockDesc: 'Affiche l’icône de l’application dans le Dock. Lorsqu’elle est visible, les fenêtres ne peuvent pas flotter au-dessus des apps en plein écran.',
 
       resetBounds: 'Réinitialiser les valeurs par défaut au redémarrage',
       resetBoundsDesc: 'Au redémarrage de l\'application, réinitialise les fenêtres à l\'état par défaut. Choisissez "Aucun" pour désactiver.',

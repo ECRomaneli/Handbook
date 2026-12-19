@@ -3,15 +3,13 @@
    * Bridge to communicate with main process
    * Encapsulates IPC communication in a clean API
    */
-  const $bridge = ((ipc, EventEmitter) => {
-    const $bus = new EventEmitter()
-    ipc.on('dialog.open', (_e, data) => { $bus.emit('dialog.open', data) })
+  const $bridge = ((ipc) => {
     return {
       setHeight: (height) => ipc.send('dialog.setHeight', height),
-      onOpen: (fn) => $bus.on('dialog.open', fn),
+      onOpen: (fn) => ipc.on('dialog.open', (_e, data) => fn(data)),
       close: (...args) => ipc.send('dialog.close', ...args)
     }
-  })(require('electron').ipcRenderer, require('node:events'))
+  })(require('electron').ipcRenderer)
 
   function render(els, data) {
     let defaultBtn = null
