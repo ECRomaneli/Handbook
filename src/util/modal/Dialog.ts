@@ -89,7 +89,7 @@ class Dialog {
         // window.webContents.openDevTools()
         window.setContentProtection(AppState.contentProtection);
         WindowUtil.setVisibleOnAllWorkspaces(window);
-        WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
+        WindowUtil.setModalAlwaysOnTopSettings(window);
         if (this.options?.textWidth) {
           Dialog.setWidth(window, this.options.textWidth);
         }

@@ -1,10 +1,11 @@
 import AppState from '@/AppState';
 import { OS } from '@/data/Constants';
+import type { ChildWebContents } from '@/service/ViewService';
 import { app, BaseWindow, BrowserWindow, WebContents, WebContentsView } from 'electron';
 
 class WindowUtil {
-  private static readonly alwaysOnTopLevels = new WeakMap<BaseWindow, number>();
-  private static readonly taskbarWindows = new WeakSet<BaseWindow>();
+  private static readonly DEFAULT_LEVEL = 1;
+  private static readonly MODAL_LEVEL = 2;
 
   public static getWindowFromWebContents(w: WebContents): BaseWindow | undefined {
     const allWindows = BaseWindow.getAllWindows();
@@ -26,9 +27,19 @@ class WindowUtil {
     webContents.setUserAgent(webContents.getUserAgent().replace(/ handbook[^ ]+/i, ''));
   }
 
-  public static setDefaultAlwaysOnTopSettings(window: BaseWindow, relativeLevel = 1): void {
-    WindowUtil.alwaysOnTopLevels.set(window, relativeLevel);
+  /**
+   * Apply the always-on-top setting. Modals use a higher relative level to stay above the other windows.
+   */
+  public static setDefaultAlwaysOnTopSettings(window: BaseWindow, relativeLevel = WindowUtil.DEFAULT_LEVEL): void {
     window.setAlwaysOnTop(AppState.alwaysOnTop, 'modal-panel', relativeLevel);
+  }
+
+  public static setModalAlwaysOnTopSettings(window: BaseWindow): void {
+    WindowUtil.setDefaultAlwaysOnTopSettings(window, WindowUtil.MODAL_LEVEL);
+  }
+
+  public static updateAlwaysOnTopForAllWindows(): void {
+    BaseWindow.getAllWindows().forEach((window) => WindowUtil.setDefaultAlwaysOnTopSettings(window));
   }
 
   /**
@@ -39,28 +50,22 @@ class WindowUtil {
     window.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true, skipTransformProcessType: true });
   }
 
-  public static setDefaultTaskbarSettings(window: BaseWindow): void {
-    WindowUtil.taskbarWindows.add(window);
-    window.setSkipTaskbar(!AppState.showInTaskbar);
-  }
-
+  /**
+   * Show or hide the app in the taskbar (Windows) or the Dock (macOS).
+   * On Windows, only the frame and the windows opened by pages are listed in the taskbar.
+   */
   public static updateTaskbarVisibility(): void {
     if (OS.IS_DARWIN) {
       AppState.showInTaskbar ? app.dock!.show() : app.dock!.hide();
       return;
     }
     BaseWindow.getAllWindows()
-      .filter((window) => WindowUtil.taskbarWindows.has(window))
+      .filter((window) => window === AppState.frame || WindowUtil.isChildWindow(window))
       .forEach((window) => window.setSkipTaskbar(!AppState.showInTaskbar));
   }
 
-  public static updateAlwaysOnTopForAllWindows(): void {
-    BaseWindow.getAllWindows().forEach((window) => {
-      const relativeLevel = WindowUtil.alwaysOnTopLevels.get(window);
-      relativeLevel === undefined
-        ? window.setAlwaysOnTop(AppState.alwaysOnTop)
-        : window.setAlwaysOnTop(AppState.alwaysOnTop, 'modal-panel', relativeLevel);
-    });
+  private static isChildWindow(window: BaseWindow): boolean {
+    return ((window as BrowserWindow).webContents as ChildWebContents | undefined)?.__parent__ !== undefined;
   }
 }
 
