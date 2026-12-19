@@ -8,6 +8,7 @@ import FrameService from '@/service/FrameService';
 import MenuService from '@/service/MenuService';
 import PageService from '@/service/PageService';
 import TrayService from '@/service/TrayService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import DialogUtil from '@/util/DialogUtil';
 import { getOSKeyCombinationByEvent, parseToAccelerator, parseToOSKeyCombination } from '@/util/EventKeyCapture';
 import Dialog from '@/util/modal/Dialog';
@@ -57,6 +58,7 @@ class PreferencesService {
     win.setContentProtection(AppState.contentProtection);
     WindowUtil.setVisibleOnAllWorkspaces(win);
     WindowUtil.setDefaultAlwaysOnTopSettings(win);
+    AspectRatioResize.enable(win);
     this.buildContextMenu();
     win.webContents.setWindowOpenHandler(PreferencesService.openExternal);
     win.loadFile(path.join(Path.WEB, 'preferences', 'index.html'));

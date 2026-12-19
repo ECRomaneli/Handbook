@@ -6,6 +6,7 @@ import FramePropagator from '@/propagator/FramePropagator';
 import ViewPropagator from '@/propagator/ViewPropagator';
 import MenuService, { ContextMenuType } from '@/service/MenuService';
 import PageService from '@/service/PageService';
+import AspectRatioResize from '@/util/AspectRatioResize';
 import { getAcceleratorByEvent } from '@/util/EventKeyCapture';
 import { getExtensionForMime, getFiltersForMime } from '@/util/MimeTypes';
 import WindowUtil from '@/util/WindowUtil';
@@ -41,6 +42,7 @@ class ViewService {
   }
 
   private configureView(view: WebContentsView): void {
+    AspectRatioResize.watch(view.webContents);
     WindowUtil.fixUserAgent(view.webContents);
     this.buildContextMenu(view);
     this.handleChildWindows(view);
@@ -188,6 +190,7 @@ class ViewService {
       childWindow.setContentProtection(AppState.contentProtection);
       WindowUtil.fixUserAgent(childWindow.webContents);
       WindowUtil.setDefaultAlwaysOnTopSettings(childWindow);
+      AspectRatioResize.enable(childWindow);
       WindowUtil.setVisibleOnAllWorkspaces(childWindow);
       (childWindow.webContents as ChildWebContents).__parent__ = parent.webContents;
       this.handleChildWindows(parent, childWindow);
