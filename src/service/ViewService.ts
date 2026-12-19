@@ -188,7 +188,6 @@ class ViewService {
       childWindow.setContentProtection(AppState.contentProtection);
       WindowUtil.fixUserAgent(childWindow.webContents);
       WindowUtil.setDefaultAlwaysOnTopSettings(childWindow);
-      WindowUtil.setDefaultTaskbarSettings(childWindow);
       WindowUtil.setVisibleOnAllWorkspaces(childWindow);
       (childWindow.webContents as ChildWebContents).__parent__ = parent.webContents;
       this.handleChildWindows(parent, childWindow);

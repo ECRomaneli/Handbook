@@ -60,7 +60,7 @@ class ScreenShareModal {
         // window.webContents.openDevTools()
         window.setContentProtection(AppState.contentProtection);
         WindowUtil.setVisibleOnAllWorkspaces(window);
-        WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
+        WindowUtil.setModalAlwaysOnTopSettings(window);
         this.onceClose(() => { this.modal.close(); });
         this.sendData(this.options!);
         window.show();

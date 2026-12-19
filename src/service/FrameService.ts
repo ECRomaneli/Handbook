@@ -86,7 +86,6 @@ class FrameService {
     frame.setContentProtection(AppState.contentProtection);
     WindowUtil.setVisibleOnAllWorkspaces(frame);
     WindowUtil.setDefaultAlwaysOnTopSettings(frame);
-    WindowUtil.setDefaultTaskbarSettings(frame);
     const fps = Storage.getSettings(Settings.DRAG_REFRESH_RATE) as number || null;
     Draggable.from(frame, { maximize: true, fps });
     AppState.frame = frame;

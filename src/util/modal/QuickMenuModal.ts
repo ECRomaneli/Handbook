@@ -57,7 +57,7 @@ class QuickMenuModal extends EventEmitter {
       .setWindowHandler((window: BrowserWindow) => {
         window.setContentProtection(AppState.contentProtection);
         WindowUtil.setVisibleOnAllWorkspaces(window);
-        WindowUtil.setDefaultAlwaysOnTopSettings(window, 2);
+        WindowUtil.setModalAlwaysOnTopSettings(window);
         window.on('blur', () => this.close());
         process.platform !== 'linux' && window.setOpacity(0.98);
         this.modal
